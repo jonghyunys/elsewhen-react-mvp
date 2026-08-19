@@ -1,0 +1,7 @@
+/* 디자인 토큰 기반 카드 스타일 */
+.card {
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}

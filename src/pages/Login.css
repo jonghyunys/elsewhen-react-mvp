@@ -1,0 +1,28 @@
+/* 로그인 폼 스타일 (디자인 토큰 사용) */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 320px;
+}
+
+.login-form__label {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.login-form__input {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-text-muted);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family-base);
+  font-size: 1rem;
+  margin-bottom: var(--space-3);
+}
+
+.login-form__input:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
