@@ -1,4 +1,26 @@
 /* 엔딩 카드 스타일 (디자인 토큰 사용) */
+.card:has(.ending-card--locked) {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.card:has(.ending-card:not(.ending-card--locked)) {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:has(.ending-card:not(.ending-card--locked)):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.ending-card__lock {
+  width: 20px;
+  height: 20px;
+  margin-bottom: var(--space-2);
+  stroke: var(--color-text-muted);
+  fill: var(--color-text-muted);
+}
+
 .ending-card__title {
   margin: 0 0 var(--space-2);
   font-size: 1.1rem;
@@ -8,13 +30,4 @@
   margin: 0;
   color: var(--color-text-muted);
   line-height: 1.6;
-}
-
-/* 아직 도달하지 않은 엔딩은 흐리게 표시해 잠금 상태를 나타낸다 */
-.ending-card--locked {
-  opacity: 0.5;
-}
-
-.ending-card--locked .ending-card__title {
-  color: var(--color-text-muted);
 }

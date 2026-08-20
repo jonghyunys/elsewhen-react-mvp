@@ -10,7 +10,11 @@ function StoryNode({ node, onChoice }) {
       <p className="story-node__text">{node.text}</p>
       <div className="story-node__choices">
         {node.choices.map((choice, index) => (
-          <Button key={`${node.id}-${index}`} onClick={() => onChoice(choice.next)}>
+          <Button
+            key={`${node.id}-${index}`}
+            variant="outline"
+            onClick={() => onChoice(choice.next)}
+          >
             {choice.text}
           </Button>
         ))}

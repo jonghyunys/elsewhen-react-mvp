@@ -6,6 +6,11 @@
   --color-accent: #6366f1;
   --color-text: #fffffe;
   --color-text-muted: #a7a9be;
+  --color-border: rgba(255, 255, 254, 0.1);
+  --color-accent-soft: rgba(99, 102, 241, 0.14);
+
+  /* 그림자 */
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.28);
 
   /* 폰트 */
   --font-family-base: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
