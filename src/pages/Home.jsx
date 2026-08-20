@@ -2,16 +2,19 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Button from '../components/Button'
 import Spinner from '../components/Spinner'
+import Modal from '../components/Modal'
+import LoginPanel from '../components/LoginPanel'
 import { loadProgress, loadUser } from '../utils/storage'
 import './Home.css'
 
 // 홈 페이지
 // 저장된 진행 상황이 있으면 "이어하기", 없으면 "체험 시작하기" 버튼을 보여준다
-// 로그인 상태면 닉네임도 함께 노출한다
+// 로그인 상태면 닉네임을 노출하고, 아니면 로그인 모달을 여는 버튼을 보여준다
 function Home() {
   const [loading, setLoading] = useState(true)
   const [hasProgress, setHasProgress] = useState(false)
   const [user, setUser] = useState(null)
+  const [showLoginModal, setShowLoginModal] = useState(false)
 
   // localStorage 조회는 짧게 로딩 상태를 거쳐 스피너를 보여준다
   useEffect(() => {
@@ -22,6 +25,13 @@ function Home() {
     }, 200)
     return () => clearTimeout(timer)
   }, [])
+
+  // 로그인/로그아웃이 성공하면 Home의 표시도 함께 갱신한다
+  // 로그인에 성공했을 때는 모달을 닫아준다
+  const handleAuthChange = (nextUser) => {
+    setUser(nextUser)
+    if (nextUser) setShowLoginModal(false)
+  }
 
   if (loading) {
     return (
@@ -52,7 +62,15 @@ function Home() {
         <div className="hero-content fade-in">
           <p className="eyebrow">ELSEWHEN</p>
 
-          {user && <p className="hero-chip">{user.nickname}님, 다시 오셨네요</p>}
+          <div className="hero-auth">
+            {user ? (
+              <p className="hero-chip">{user.nickname}님, 다시 오셨네요</p>
+            ) : (
+              <Button variant="outline" onClick={() => setShowLoginModal(true)}>
+                로그인
+              </Button>
+            )}
+          </div>
 
           <h1>
             그때 다르게 했다면,
@@ -74,6 +92,14 @@ function Home() {
           )}
         </div>
       </section>
+
+      <Modal
+        open={showLoginModal}
+        onClose={() => setShowLoginModal(false)}
+        label="로그인"
+      >
+        <LoginPanel user={user} onAuthChange={handleAuthChange} />
+      </Modal>
     </main>
   )
 }

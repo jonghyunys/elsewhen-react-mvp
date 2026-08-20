@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import EndingCard from '../components/EndingCard'
 import Button from '../components/Button'
 import Spinner from '../components/Spinner'
+import Modal from '../components/Modal'
 import nodes from '../mock/nodes'
 import { loadEndings } from '../utils/storage'
 import './Endings.css'
@@ -11,9 +12,11 @@ const allEndings = Object.values(nodes).filter((node) => node.isEnding)
 
 // 엔딩 갤러리 페이지
 // mock 노드 중 isEnding인 것들을 모두 나열하고, 실제 도달한 엔딩만 내용을 공개한다
+// 해제된 카드를 클릭하면 모달로 상세 내용을 보여준다
 function Endings() {
   const [loading, setLoading] = useState(true)
   const [unlockedIds, setUnlockedIds] = useState(new Set())
+  const [selectedEnding, setSelectedEnding] = useState(null)
 
   // localStorage 조회는 짧게 로딩 상태를 거쳐 스피너를 보여준다
   useEffect(() => {
@@ -56,10 +59,27 @@ function Endings() {
       <ul className="ending-list fade-in">
         {allEndings.map((ending) => (
           <li key={ending.id}>
-            <EndingCard node={ending} unlocked={unlockedIds.has(ending.id)} />
+            <EndingCard
+              node={ending}
+              unlocked={unlockedIds.has(ending.id)}
+              onSelect={() => setSelectedEnding(ending)}
+            />
           </li>
         ))}
       </ul>
+
+      <Modal
+        open={Boolean(selectedEnding)}
+        onClose={() => setSelectedEnding(null)}
+        label="엔딩 상세"
+      >
+        {selectedEnding && (
+          <div className="ending-detail">
+            <h2 className="ending-detail__title">{selectedEnding.id}</h2>
+            <p className="ending-detail__text">{selectedEnding.text}</p>
+          </div>
+        )}
+      </Modal>
     </main>
   )
 }

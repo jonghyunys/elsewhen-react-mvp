@@ -32,6 +32,7 @@ function toLabel(nodeId) {
 function Story() {
   const [loading, setLoading] = useState(true)
   const [saveError, setSaveError] = useState('')
+  const [showRoute, setShowRoute] = useState(false)
   // 저장된 currentNode가 mock 데이터에 없는 값이어도(손상된 경우) 일단 그대로 사용한다.
   // 존재 여부는 아래에서 currentNode를 조회한 뒤 별도로 검사한다.
   const [currentId, setCurrentId] = useState(() => {
@@ -113,7 +114,28 @@ function Story() {
   return (
     <main>
       <div className="story-header">
-        {/* 현재 어느 경로를 지나왔는지 보여주는 브레드크럼 인디케이터 */}
+        <p className="story-position">
+          현재 위치: <strong>{toLabel(currentId)}</strong>
+        </p>
+
+        <div className="story-header-actions">
+          {/* 진행 경로 토글: 켜면 지나온 노드를 순서대로 보여주는 패널이 펼쳐진다 */}
+          <Button
+            variant={showRoute ? 'primary' : 'outline'}
+            className="story-toggle"
+            onClick={() => setShowRoute((prev) => !prev)}
+            aria-expanded={showRoute}
+          >
+            진행 경로 {showRoute ? '숨기기' : '보기'}
+          </Button>
+
+          <Button variant="outline" className="story-restart" onClick={handleRestart}>
+            처음부터 다시 시작
+          </Button>
+        </div>
+      </div>
+
+      <div className={`route-panel ${showRoute ? 'route-panel--open' : ''}`}>
         <ol className="route-indicator">
           {history.map((nodeId, index) => (
             <li
@@ -128,10 +150,6 @@ function Story() {
             </li>
           ))}
         </ol>
-
-        <Button variant="outline" className="story-restart" onClick={handleRestart}>
-          처음부터 다시 시작
-        </Button>
       </div>
 
       <ErrorMessage>{saveError}</ErrorMessage>

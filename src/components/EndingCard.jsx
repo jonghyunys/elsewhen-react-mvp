@@ -3,9 +3,10 @@ import './EndingCard.css'
 
 // 엔딩 갤러리에 쓰이는 카드
 // 도달한 엔딩이면 실제 텍스트를, 아직 도달하지 않았으면 잠긴 상태(자물쇠 + ???)를 보여준다
-function EndingCard({ node, unlocked }) {
+// 해제된 카드만 클릭 가능하며, 클릭하면 onSelect가 호출된다 (엔딩 상세 모달 오픈용)
+function EndingCard({ node, unlocked, onSelect }) {
   return (
-    <Card>
+    <Card onClick={unlocked ? onSelect : undefined}>
       <div className={unlocked ? 'ending-card' : 'ending-card ending-card--locked'}>
         {!unlocked && (
           <svg

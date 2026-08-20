@@ -1,4 +1,4 @@
-/* 로그인 폼 스타일 (디자인 토큰 사용) */
+/* 로그인 패널 스타일 (디자인 토큰 사용) */
 .login-intro {
   margin: 0 0 var(--space-5);
   color: var(--color-text-muted);

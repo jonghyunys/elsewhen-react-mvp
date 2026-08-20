@@ -47,6 +47,10 @@
   text-transform: uppercase;
 }
 
+.hero-auth {
+  margin: 0 0 var(--space-4);
+}
+
 .hero-chip {
   display: inline-block;
   margin: 0 0 var(--space-4);

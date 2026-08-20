@@ -4,8 +4,41 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-3);
   flex-wrap: wrap;
+}
+
+.story-position {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.story-position strong {
+  color: var(--color-text);
+}
+
+.story-header-actions {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.story-toggle {
+  padding: var(--space-2) var(--space-4);
+  font-size: 0.85rem;
+}
+
+/* 진행 경로 패널: 토글에 따라 max-height로 펼쳐지고 접힌다 */
+.route-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.25s ease;
+}
+
+.route-panel--open {
+  max-height: 200px;
+  margin-bottom: var(--space-3);
 }
 
 /* 경로 인디케이터: 지나온 노드를 브레드크럼처럼 표시 */
@@ -14,7 +47,7 @@
   align-items: center;
   gap: var(--space-2);
   margin: 0;
-  padding: 0;
+  padding: var(--space-1) 0;
   list-style: none;
   flex-wrap: wrap;
 }
@@ -77,4 +110,10 @@
 /* 손상된 노드 데이터 에러 화면 */
 .story-error-action {
   margin-top: var(--space-4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-panel {
+    transition: none;
+  }
 }

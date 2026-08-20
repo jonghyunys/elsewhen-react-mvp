@@ -7,3 +7,12 @@
   box-shadow: var(--shadow-card);
   color: var(--color-text);
 }
+
+/* onClick이 있어 <button>으로 렌더링될 때의 브라우저 기본 버튼 스타일 리셋 */
+button.card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
