@@ -8,6 +8,8 @@
   --color-text-muted: #a7a9be;
   --color-border: rgba(255, 255, 254, 0.1);
   --color-accent-soft: rgba(99, 102, 241, 0.14);
+  --color-warning: #f2b84b;
+  --color-warning-soft: rgba(242, 184, 75, 0.12);
 
   /* 그림자 */
   --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.28);

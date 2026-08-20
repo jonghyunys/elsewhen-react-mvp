@@ -73,3 +73,8 @@
   gap: var(--space-3);
   flex-wrap: wrap;
 }
+
+/* 손상된 노드 데이터 에러 화면 */
+.story-error-action {
+  margin-top: var(--space-4);
+}

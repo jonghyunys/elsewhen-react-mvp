@@ -4,6 +4,7 @@ import StoryNode from '../components/StoryNode'
 import Button from '../components/Button'
 import Card from '../components/Card'
 import Spinner from '../components/Spinner'
+import ErrorMessage from '../components/ErrorMessage'
 import nodes from '../mock/nodes'
 import {
   loadProgress,
@@ -30,11 +31,12 @@ function toLabel(nodeId) {
 // 없으면 처음("00-시작")부터 시작한다
 function Story() {
   const [loading, setLoading] = useState(true)
+  const [saveError, setSaveError] = useState('')
+  // 저장된 currentNode가 mock 데이터에 없는 값이어도(손상된 경우) 일단 그대로 사용한다.
+  // 존재 여부는 아래에서 currentNode를 조회한 뒤 별도로 검사한다.
   const [currentId, setCurrentId] = useState(() => {
     const stored = loadProgress()
-    return stored && nodes[stored.currentNode]
-      ? stored.currentNode
-      : START_NODE_ID
+    return stored && stored.currentNode ? stored.currentNode : START_NODE_ID
   })
   const [history, setHistory] = useState(() => {
     const stored = loadProgress()
@@ -53,9 +55,12 @@ function Story() {
 
   // 엔딩에 도달하면 진행 상황은 지우고, 도달한 엔딩 id는 누적 저장한다
   useEffect(() => {
-    if (currentNode.isEnding) {
-      clearProgress()
-      addEnding(currentNode.id)
+    if (currentNode?.isEnding) {
+      const cleared = clearProgress()
+      const added = addEnding(currentNode.id)
+      if (!cleared || !added) {
+        setSaveError('엔딩 기록을 저장하지 못했습니다. 브라우저 설정을 확인해주세요.')
+      }
     }
   }, [currentId, currentNode])
 
@@ -64,20 +69,43 @@ function Story() {
     const newHistory = [...history, nextId]
     setCurrentId(nextId)
     setHistory(newHistory)
-    saveProgress(nextId, newHistory)
+    const success = saveProgress(nextId, newHistory)
+    setSaveError(
+      success ? '' : '진행 상황을 저장하지 못했습니다. 브라우저 설정을 확인해주세요.',
+    )
   }
 
   // 처음부터 다시 시작: 저장된 진행 상황을 지우고 00-시작으로 되돌린다
   const handleRestart = () => {
-    clearProgress()
+    const success = clearProgress()
     setCurrentId(START_NODE_ID)
     setHistory([START_NODE_ID])
+    setSaveError(
+      success ? '' : '진행 상황을 초기화하지 못했습니다. 브라우저 설정을 확인해주세요.',
+    )
   }
 
   if (loading) {
     return (
       <main>
         <Spinner label="이야기를 불러오는 중" />
+      </main>
+    )
+  }
+
+  // 저장된 데이터가 손상되어 mock 노드에 없는 id를 가리키는 경우의 방어 화면
+  if (!currentNode) {
+    return (
+      <main>
+        <Card>
+          <ErrorMessage>
+            이야기를 불러올 수 없어요. 저장된 진행 데이터가 손상되었거나 잘못된
+            경로로 접근하신 것 같아요.
+          </ErrorMessage>
+          <div className="story-error-action">
+            <Button onClick={handleRestart}>처음부터 다시 시작</Button>
+          </div>
+        </Card>
       </main>
     )
   }
@@ -105,6 +133,8 @@ function Story() {
           처음부터 다시 시작
         </Button>
       </div>
+
+      <ErrorMessage>{saveError}</ErrorMessage>
 
       <div key={currentId} className="fade-in">
         {currentNode.isEnding ? (

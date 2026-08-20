@@ -1,0 +1,21 @@
+/* 에러/경고 메시지 스타일 (디자인 토큰 사용, 빨간색 대신 앰버 톤) */
+.error-message {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-warning-soft);
+  border: 1px solid var(--color-warning);
+  border-radius: var(--radius-md);
+  color: var(--color-warning);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.error-message__icon {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}

@@ -1,5 +1,6 @@
 // 스토리 진행 상황을 localStorage에 저장/조회하는 유틸 함수 모음
 // localStorage 접근은 모두 try/catch로 감싸서, 실패해도 앱이 죽지 않게 한다
+// 쓰기 함수들은 성공 여부(boolean)를 반환해서, 호출한 쪽에서 실패를 화면에 보여줄 수 있게 한다
 
 const PROGRESS_KEY = 'elsewhen_progress'
 const ENDINGS_KEY = 'elsewhen_endings'
@@ -16,24 +17,27 @@ export function loadProgress() {
   }
 }
 
-// 현재 노드와 지금까지의 경로(history)를 저장한다.
+// 현재 노드와 지금까지의 경로(history)를 저장한다. 성공하면 true, 실패하면 false.
 export function saveProgress(currentNode, history) {
   try {
     localStorage.setItem(
       PROGRESS_KEY,
       JSON.stringify({ currentNode, history }),
     )
+    return true
   } catch {
-    // 저장 실패는 무시한다 (예: 프라이빗 모드, 용량 초과)
+    // 예: 프라이빗 모드, 저장 공간 초과
+    return false
   }
 }
 
-// 진행 상황을 삭제한다 (엔딩 도달 시, 또는 처음부터 다시 시작할 때)
+// 진행 상황을 삭제한다 (엔딩 도달 시, 또는 처음부터 다시 시작할 때). 성공하면 true, 실패하면 false.
 export function clearProgress() {
   try {
     localStorage.removeItem(PROGRESS_KEY)
+    return true
   } catch {
-    // 삭제 실패는 무시한다
+    return false
   }
 }
 
@@ -49,7 +53,7 @@ export function loadEndings() {
   }
 }
 
-// 도달한 엔딩 id를 중복 없이 누적 저장한다.
+// 도달한 엔딩 id를 중복 없이 누적 저장한다. 성공하면 true, 실패하면 false.
 export function addEnding(endingId) {
   try {
     const endings = loadEndings()
@@ -57,8 +61,9 @@ export function addEnding(endingId) {
       endings.push(endingId)
       localStorage.setItem(ENDINGS_KEY, JSON.stringify(endings))
     }
+    return true
   } catch {
-    // 저장 실패는 무시한다
+    return false
   }
 }
 
@@ -74,23 +79,25 @@ export function loadUser() {
   }
 }
 
-// 닉네임으로 로그인 상태를 저장한다.
+// 닉네임으로 로그인 상태를 저장한다. 성공하면 true, 실패하면 false.
 export function saveUser(nickname) {
   try {
     localStorage.setItem(
       USER_KEY,
       JSON.stringify({ nickname, loggedInAt: Date.now() }),
     )
+    return true
   } catch {
-    // 저장 실패는 무시한다
+    return false
   }
 }
 
-// 로그아웃: 저장된 사용자 정보를 삭제한다.
+// 로그아웃: 저장된 사용자 정보를 삭제한다. 성공하면 true, 실패하면 false.
 export function clearUser() {
   try {
     localStorage.removeItem(USER_KEY)
+    return true
   } catch {
-    // 삭제 실패는 무시한다
+    return false
   }
 }
