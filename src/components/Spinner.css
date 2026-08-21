@@ -1,0 +1,33 @@
+/* 로딩 스피너 (디자인 토큰 사용) */
+.spinner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-5) 0;
+  color: var(--color-text-muted);
+}
+
+.spinner__circle {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-border);
+  border-top-color: var(--color-accent);
+  border-radius: var(--radius-full);
+  animation: spinner-spin 0.7s linear infinite;
+}
+
+.spinner__label {
+  font-size: 0.9rem;
+}
+
+@keyframes spinner-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner__circle {
+    animation-duration: 1.6s;
+  }
+}
